@@ -1,0 +1,358 @@
+/* Basic page settings */
+:root {
+    --bg: #F8F0F6;
+    --surface: #FFFFFF;
+    --fg: #2B1B2E;
+    --muted: #6B5570;
+    --line: #E6D2E2;
+    --accent: #A31D6B;
+    --accent-ink: #FFFFFF;
+    --soft: #F6DCEB;
+    --pop: #C8E86B;
+    --pop-ink: #26311A;
+}
+
+:root[data-theme="dark"] {
+    --bg: #1C1220;
+    --surface: #2A1B2F;
+    --fg: #F5ECF3;
+    --muted: #BBA3BA;
+    --line: #46304A;
+    --accent: #F06BB0;
+    --accent-ink: #2A0A1B;
+    --soft: #432545;
+    --pop: #C8E86B;
+    --pop-ink: #26311A;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1, h2, h3 {
+    line-height: 1.25;
+}
+
+a {
+    color: var(--accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Navigation menu */
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.top .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.logo {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.menu a {
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    color: var(--accent);
+}
+
+.mode {
+    background: var(--soft);
+    color: var(--fg);
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font: 500 0.85rem "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+/* Home / hero section */
+.hero {
+    text-align: center;
+    padding: 64px 0 48px;
+}
+
+.hero .hi {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.hero .role {
+    color: var(--muted);
+    font-size: 1.15rem;
+    margin-top: 8px;
+}
+
+.hero .intro {
+    max-width: 34em;
+    margin: 18px auto 0;
+    color: var(--muted);
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn.fill {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.btn.line {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Common section styles */
+section {
+    padding: 44px 0;
+    scroll-margin-top: 90px;
+}
+
+section h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 8px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+.body {
+    margin-top: 22px;
+}
+
+.body p + p {
+    margin-top: 12px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* About and experience lists */
+.list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.list li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.list b {
+    font-weight: 600;
+}
+
+/* Skill badges */
+.skill-title {
+    margin: 22px 0 10px;
+    font-weight: 600;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.badges li {
+    background: var(--pop);
+    color: var(--pop-ink);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+/* Project cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.card {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.card .tag {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.card ul {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.93rem;
+}
+
+.card li + li {
+    margin-top: 4px;
+}
+
+/* Contact section */
+.contact li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+}
+
+.contact span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+    padding: 28px 0 56px;
+}
+
+/* Back to top button */
+.up {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.up[hidden] {
+    display: none;
+}
+
+/* Mobile screen adjustments */
+@media (max-width: 600px) {
+    .top .wrap {
+        justify-content: center;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+}
+
+/* Reduce animation for users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
